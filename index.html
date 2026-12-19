@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClipCrew.id – Business Intelligence Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--navy:#1f2a5c;--blue:#4a6fdc;--sky:#6aa8e8;--bg:#eaf0fa;--card:#fff;--line:#c9d6ee;--ink:#1f2a5c;--mut:#5b6a8f;--hi:#e67e22}
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh;font-size:14px}
+aside{width:220px;background:var(--navy);color:#fff;padding:18px 12px;position:sticky;top:0;height:100vh;flex-shrink:0}
+.brand{font-weight:700;font-size:20px;padding:4px 10px 18px}.brand span{color:var(--sky)}
+nav button{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;color:#c6d0f0;padding:11px 12px;border-radius:10px;font:inherit;cursor:pointer;text-align:left;margin-bottom:4px}
+nav button:hover{background:rgba(255,255,255,.1)}nav button.on{background:var(--blue);color:#fff;font-weight:600}
+main{flex:1;min-width:0;padding:0 24px 30px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:18px}
+header h1{margin:0;font-size:22px}header small{color:var(--mut)}.pill{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:12px;margin-left:6px}
+.page{display:none}.page.on{display:block}
+.grid{display:grid;gap:14px;margin-bottom:14px}.g5{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(31,42,92,.08);border:1px solid #e1e9f7}
+.card h3{margin:0 0 4px;font-size:15px}.card .q{color:var(--mut);font-size:12.5px;margin-bottom:10px}
+.kpi b{display:block;font-size:26px;color:var(--blue)}.kpi span{color:var(--mut);font-size:12px}
+.kpi.hi{border:2px dashed var(--hi)}.kpi.hi b{color:var(--hi)}
+.band{background:linear-gradient(90deg,var(--navy),var(--sky));color:#fff;padding:9px 16px;border-radius:20px;font-weight:600;margin:6px 0 12px}
+.ch{position:relative;height:300px}
+.insight{background:#eef3fd;border-left:4px solid var(--blue);padding:10px 12px;border-radius:8px;margin-top:10px;font-size:13px;line-height:1.5}
+.note{background:#fff7ec;border-left:4px solid var(--hi);padding:8px 12px;border-radius:8px;font-size:12.5px;margin-top:10px}
+.tb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tb input,.tb select{border:1px solid var(--line);border-radius:8px;padding:6px 9px;font:inherit;font-size:12.5px}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;font-size:12.5px}.btn.o{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:var(--navy);color:#fff;padding:8px;text-align:left;cursor:pointer;white-space:nowrap}th:first-child{border-radius:8px 0 0 0}th:last-child{border-radius:0 8px 0 0}
+td{padding:7px 8px;border-bottom:1px solid #e3eaf7}tr:nth-child(even) td{background:#f4f7fd}td.n{text-align:right}tr.mx td{background:#fff0e0!important;font-weight:600}
+.pg{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:8px;font-size:12.5px}
+.tag{padding:2px 8px;border-radius:10px;font-size:11px;background:#dfe8fb}
+.rel li{margin:3px 0}code{background:#e3eaf7;padding:1px 5px;border-radius:4px}
+@media(max-width:800px){body{flex-direction:column}aside{width:100%;height:auto;position:static}nav{display:flex;flex-wrap:wrap}nav button{width:auto}.g2{grid-template-columns:1fr}}
+</style></head><body>
+<aside><div class="brand">ClipCrew<span>.id</span></div><nav id="nav"></nav></aside>
+<main>
+<header><div><h1 id="ttl">Overview</h1><small>Business Intelligence Dashboard</small></div>
+<div><span class="pill">Periode data: Januari 2025 – Oktober 2026</span><span class="pill" id="upd"></span></div></header>
+
+<section class="page" id="p0">
+<div class="grid g5">
+<div class="card kpi"><b>1.900</b><span>Total pesanan</span></div><div class="card kpi"><b>8.979</b><span>Total konten</span></div>
+<div class="card kpi"><b>4</b><span>Paket layanan</span></div><div class="card kpi"><b>10</b><span>Tabel relasional</span></div><div class="card kpi"><b>8</b><span>Business queries</span></div></div>
+<div class="card"><h3>Profil Bisnis</h3><div class="q">ClipCrew.id adalah agensi jasa produksi konten digital yang menggabungkan layanan video editing dan desain grafis dalam satu sistem. Tim: videografer, video editor, desainer grafis, scriptwriter (internal dan freelancer). DBMS PostgreSQL, normalisasi hingga 3NF.</div></div><br>
+<div class="grid g2"><div class="card"><h3>Pesanan per Paket</h3><div class="ch"><canvas id="o1"></canvas></div></div>
+<div class="card"><h3>Distribusi Pendapatan per Paket</h3><div class="ch"><canvas id="o2"></canvas></div></div></div>
+<div class="grid g3">
+<div class="card"><h3>Produksi</h3><div class="q">6.416 perubahan brief dari 120 klien; 1.694 konten selesai terlambat dan 140 belum selesai melewati deadline.</div></div>
+<div class="card"><h3>Revisi</h3><div class="q">48,8% konten (4.386 dari 8.979) pernah direvisi. Combo Konten memberi pendapatan tertinggi, Rp1,53 miliar.</div></div>
+<div class="card"><h3>Keuangan</h3><div class="q">Outstanding terbesar: Hijab Ratu (Rp9.300.000). Biaya tenaga kerja terbesar: videografer freelancer (Rp552,3 juta).</div></div></div>
+</section>
+
+<section class="page" id="p1">
+<div class="band">Query 1 – Riwayat Perubahan Brief</div>
+<div class="grid g5"><div class="card kpi"><b>6.416</b><span>Total perubahan brief</span></div><div class="card kpi"><b>120</b><span>Jumlah klien</span></div><div class="card kpi hi"><b>Kemeja Sutra</b><span>415 perubahan (terbanyak)</span></div></div>
+<div class="grid g2"><div class="card"><h3>Perubahan Brief per Klien</h3><div class="q">Konten mana yang brief-nya paling sering berubah, dan milik klien siapa?</div><div class="ch"><canvas id="c1"></canvas></div>
+<div class="insight">Kemeja Sutra 415, Sambal Mama Rina 195, Hijab Ratu 161. Beban kerja tim tidak merata antarklien. Grafik memakai persentase 9 klien teratas dari PPT.</div></div>
+<div class="card"><h3>Tabel Riwayat Perubahan Brief</h3><div id="t1"></div></div></div>
+<div class="band">Query 2 – Monitoring Keterlambatan</div>
+<div class="grid g5"><div class="card kpi"><b>1.694</b><span>Selesai terlambat</span></div><div class="card kpi"><b>140</b><span>Belum selesai, lewat deadline</span></div><div class="card kpi hi"><b>1.834</b><span>Total keterlambatan</span></div></div>
+<div class="grid g2"><div class="card"><h3>Keterlambatan per Klien</h3><div class="q">Pada klien mana pekerjaan paling sering terlambat?</div><div class="ch"><canvas id="c2"></canvas></div></div>
+<div class="card"><h3>Tabel Keterlambatan</h3><div id="t2"></div></div></div>
+</section>
+
+<section class="page" id="p2">
+<div class="band">Query 3 – Distribusi Beban Kerja</div>
+<div class="grid g2"><div class="card"><h3>10 Anggota dengan Konten Terbanyak</h3><div class="ch"><canvas id="c3"></canvas></div></div>
+<div class="card"><h3>Tabel Beban Kerja</h3><div id="t3"></div></div></div>
+<div class="band">Query 4 – Estimasi vs Realisasi Jam Kerja</div>
+<div class="grid g5"><div class="card kpi"><b id="k4a"></b><span>Total estimasi (10 anggota teratas)</span></div><div class="card kpi"><b id="k4b"></b><span>Total realisasi (10 anggota teratas)</span></div><div class="card kpi hi"><b>19,1%</b><span>Selisih terbesar: Dewi Sartika</span></div></div>
+<div class="grid g2"><div class="card"><h3>Estimasi vs Realisasi (jam)</h3><div class="ch"><canvas id="c4"></canvas></div>
+<div class="insight">Sepuluh anggota teratas bekerja 15–19% di atas estimasi; tujuh dari sepuluh adalah desainer grafis, jadi estimasi jam desainer perlu dikalibrasi ulang.</div></div>
+<div class="card"><h3>Tabel Selisih Jam</h3><div id="t4"></div></div></div>
+</section>
+
+<section class="page" id="p3">
+<div class="band">Query 5 – Monitoring Revisi</div>
+<div class="grid g5"><div class="card kpi"><b>8.979</b><span>Total konten</span></div><div class="card kpi"><b>4.386</b><span>Pernah direvisi</span></div><div class="card kpi"><b>4.593</b><span>Tanpa revisi</span></div><div class="card kpi hi"><b>48,8%</b><span>Persentase direvisi</span></div></div>
+<div class="grid g2"><div class="card"><h3>Jumlah Konten menurut Banyaknya Revisi</h3><div class="ch"><canvas id="c5a"></canvas></div></div>
+<div class="card"><h3>Rata-rata Biaya Revisi per Konten (Rp juta)</h3><div class="ch"><canvas id="c5b"></canvas></div></div></div>
+<div class="note">Total biaya tambahan seluruh revisi dan daftar konten per revisi belum tersedia di PPT. Muat hasil Query 5 melalui impor CSV bila diperlukan.</div><br>
+<div class="band">Query 6 – Performa Paket Layanan</div>
+<div class="grid g2"><div class="card"><h3>Jumlah Pesanan per Paket</h3><div class="ch"><canvas id="c6a"></canvas></div></div>
+<div class="card"><h3>Kontribusi Pendapatan per Paket (Rp miliar)</h3><div class="ch"><canvas id="c6b"></canvas></div></div></div>
+<div class="card"><h3>Tabel Paket</h3><div id="t6"></div><div class="insight">Video Basic paling laku (702 pesanan), tetapi Combo Konten menyumbang pendapatan tertinggi (Rp1,53 miliar) dari hanya 283 pesanan. Rata-rata per pesanan dihitung dari pendapatan ÷ pesanan (pembulatan).</div></div>
+</section>
+
+<section class="page" id="p4">
+<div class="band">Query 7 – Tagihan Outstanding</div>
+<div class="grid g5"><div class="card kpi hi"><b>Rp9.300.000</b><span>Outstanding terbesar: Hijab Ratu</span></div></div>
+<div class="grid g2"><div class="card"><h3>10 Klien dengan Outstanding Terbesar</h3><div class="ch"><canvas id="c7"></canvas></div></div>
+<div class="card"><h3>Tabel Outstanding</h3><div id="t7"></div></div></div>
+<div class="note">Total tagihan, total pembayaran, jumlah invoice, dan rekap per periode tidak tercantum di PPT. Impor CSV hasil Query 7 ke tabel di atas bila diperlukan.</div><br>
+<div class="band">Query 8 – Biaya Tenaga Kerja</div>
+<div class="grid g2"><div class="card"><h3>Internal vs Freelancer (Rp juta)</h3><div class="ch"><canvas id="c8"></canvas></div>
+<div class="insight">Videografer freelancer Rp552,3 juta, sekitar tiga kali videografer internal. Hanya nilai yang tertulis di PPT yang ditampilkan.</div></div>
+<div class="card"><h3>Nilai yang Tercantum</h3><div id="t8"></div></div></div>
+</section>
+
+<section class="page" id="p5">
+<div class="grid g5"><div class="card kpi"><b>PostgreSQL</b><span>DBMS</span></div><div class="card kpi"><b>10</b><span>Tabel (3 master, 7 transaksi/riwayat)</span></div><div class="card kpi"><b>3NF</b><span>Normalisasi</span></div><div class="card kpi"><b>ERD Chen</b><span>Notasi</span></div></div>
+<div class="grid g2"><div class="card"><h3>Klasifikasi Entitas</h3><p><span class="tag">Master</span> klien, paket_layanan, anggota_tim</p><p><span class="tag">Transaksi/Riwayat</span> invoice, pembayaran, pesanan, konten, penugasan, revisi, riwayat_produksi</p></div>
+<div class="card"><h3>Relasi (dari join pada query)</h3><ul class="rel">
+<li><code>riwayat_produksi.id_konten</code> → <code>konten</code>; <code>id_pelaku</code> → <code>anggota_tim</code></li>
+<li><code>konten.id_pesanan</code> → <code>pesanan</code></li>
+<li><code>pesanan.id_klien</code> → <code>klien</code>; <code>id_paket</code> → <code>paket_layanan</code></li>
+<li><code>revisi.id_konten</code> → <code>konten</code></li>
+<li><code>penugasan.id_anggota</code> → <code>anggota_tim</code></li>
+<li><code>invoice.id_klien</code> → <code>klien</code>; <code>pembayaran.id_invoice</code> → <code>invoice</code></li></ul>
+<div class="note">Hanya relasi yang terbukti dari query pada PPT. ERD lengkap ada di slide 5.</div></div></div>
+<div class="card"><h3>Delapan Business Queries</h3><div class="tw"><table><tr><th>Query</th><th>Masalah</th><th>Solusi basis data</th></tr>
+<tr><td>Q1</td><td>Brief usang karena tersebar di chat</td><td>Setiap perubahan brief disimpan sebagai versi baru</td></tr>
+<tr><td>Q2</td><td>Progres hanya diketahui status terakhir</td><td>Riwayat status lengkap dengan waktu dan pelaku</td></tr>
+<tr><td>Q3</td><td>Pembagian kerja internal dan freelancer</td><td>Penugasan mencatat penanggung jawab</td></tr>
+<tr><td>Q4</td><td>Beban kerja sulit dinilai</td><td>Estimasi dan realisasi jam kerja</td></tr>
+<tr><td>Q5</td><td>Riwayat revisi tidak tercatat</td><td>Revisi dengan peminta, penyetuju, catatan, biaya</td></tr>
+<tr><td>Q6</td><td>Harga dan batas revisi berbeda per paket</td><td>Master paket dengan kuota revisi</td></tr>
+<tr><td>Q7</td><td>Tagihan bulanan sulit direkap</td><td>Invoice bulanan per klien dan pembayaran bertahap</td></tr>
+<tr><td>Q8</td><td>Biaya freelancer sulit dilacak</td><td>Tarif dan nominal bayar per penugasan</td></tr></table></div></div><br>
+<div class="card"><h3>Pengujian Indexing</h3><div id="t9"></div><div class="grid g2" style="margin-top:12px"><div class="ch"><canvas id="c9"></canvas></div><div class="insight">Index multikolom mempercepat Q1 (82,9 → 44,6 ms), Q2, dan Q3. Q4–Q8 paling cepat tanpa index.</div></div></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id),fmt=v=>v==null?'—':typeof v==='number'?v.toLocaleString('id-ID'):v;
+const PAGES=['Overview','Brief & Production','Team Workload','Revision & Packages','Billing & Finance','Database Information'],ICON=['📊','📝','👥','🔁','💰','🗄️'];
+$('upd').textContent='Dimuat: '+new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+const NAVY='#1f2a5c',BLUE='#4a6fdc',SKY='#6aa8e8',HI='#e67e22',LB='#b7c9fb';
+const inited={};
+function show(i){document.querySelectorAll('.page').forEach((p,j)=>p.classList.toggle('on',i==j));[...$('nav').children].forEach((b,j)=>b.classList.toggle('on',i==j));$('ttl').textContent=PAGES[i];if(!inited[i]){inited[i]=1;INIT[i]&&INIT[i]()}window.scrollTo(0,0)}
+PAGES.forEach((p,i)=>{const b=document.createElement('button');b.innerHTML=ICON[i]+' '+p;b.onclick=()=>show(i);$('nav').appendChild(b)});
+// ---------- data dari PPT ----------
+const PKG=[['Video Basic',702,1.14],['Desain Basic',535,.62],['Video Pro',380,1.50],['Combo Konten',283,1.53]];
+const Q1=[['Kemeja Sutra',26.7],['Sambal Mama Rina',12.5],['Hijab Ratu',10.3],['Kain Sutra',9.9],['Toko Cipta',8.8],['Kain Gaya',8.2],['Studio Kreasi',8.1],['Batik Anyar',7.9],['Klinik Kulit Ayu',7.6]];
+const Q2=[['Kemeja Sutra',89,12],['Sambal Mama Rina',48,2],['Kain Sutra',42,5],['Hijab Ratu',46,0],['Kain Gaya',39,2],['Studio Kreasi',29,8],['Toko Cipta',36,0],['Kopi Gembira',29,3],['Batik Anyar',27,4],['Glow Puspa',30,0],['Glow Lokal Beauty',28,0]].map(r=>({klien:r[0],terlambat:r[1],belum:r[2],total:r[1]+r[2]})).sort((a,b)=>b.total-a.total);
+const Q3=[['Aulia Rahma','internal','desainer_grafis',1268],['Rizky Pratama','internal','desainer_grafis',1123],['Salsa Maharani','internal','desainer_grafis',1064],['Nadia Putri','internal','video_editor',913],['Intan Permata','internal','scriptwriter',896],['Yoga Saputra','internal','videografer',895],['Maya Kusuma','freelancer','desainer_grafis',866],['Fajar Nugroho','internal','scriptwriter',857],['Tiara Safitri','freelancer','desainer_grafis',728],['Eko Setiawan','freelancer','scriptwriter',704]].map(r=>({nama:r[0],jenis:r[1],spes:r[2],jumlah:r[3],pj:null,persen:null}));
+const Q4=[['Dewi Sartika',882,1050.5,168.5,19.1],['Salsa Maharani',1893,2240.5,347.5,18.4],['Tiara Safitri',1205,1423,218,18.1],['Citra Lestari',816.5,959,142.5,17.5],['Aulia Rahma',2214,2590,376,17],['Intan Permata',1401.5,1636,234.5,16.7],['Rizky Pratama',1975.5,2300,324.5,16.4],['Maya Kusuma',1499,1732.5,233.5,15.6],['Bima Prakoso',2282,2627.5,345.5,15.1],['Putri Anggraini',675.5,776.5,101,15]].map(r=>({nama:r[0],est:r[1],real:r[2],selisih:r[3],persen:r[4]}));
+const Q7=[['Hijab Ratu',9300000],['Donat Santai',7750000],['Dapur Sumber Rejeki',7400000],['Hijab Gaya',7250000],['Rumah Makan Sedap',6900000],['Toko Perabot Maju',6300000],['Florist Abadi',5950000],['Donat Racik',5100000],['Klinik Segar',5100000],['Nasi Jaya Rasa',5000000]].map(r=>({klien:r[0],outstanding:r[1]}));
+const IDX=[['Q1',82.925,'1992,12',84.832,44.627,'Index 2'],['Q2',122.29,'2861,79',110.813,110.3,'Index 2'],['Q3',27.047,'3162,42',27.19,20.644,'Index 2'],['Q4',10.164,'1000,05',10.263,10.229,'Tanpa index'],['Q5',19.519,'1832,89',19.258,19.941,'Tanpa index'],['Q6',1.154,'106,51',1.181,1.189,'Tanpa index'],['Q7',2.751,'206,58',2.784,2.76,'Tanpa index'],['Q8',12.874,'1009,13',12.741,13.084,'Tanpa index']].map(r=>({q:r[0],tanpa:r[1],cost:r[2],btree:r[3],multi:r[4],cepat:r[5]}));
+// ---------- tabel generik ----------
+function csvParse(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'&&t[i+1]=='"'){c+='"';i++}else if(ch=='"')q=false;else c+=ch}else if(ch=='"')q=true;else if(ch==','||ch==';'){r.push(c);c=''}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;r.push(c);rows.push(r);r=[];c=''}else c+=ch}if(c||r.length){r.push(c);rows.push(r)}return rows.filter(x=>x.join('').trim())}
+function Table(id,cols,rows,o={}){
+ const el=$(id),S={q:'',f:'',k:o.sort||null,d:-1,p:0,n:o.n||8};
+ el.innerHTML=`<div class="tb"><input placeholder="Cari…" class="s">${o.filter?`<select class="f"><option value="">Semua ${o.filter.l}</option>${[...new Set(rows.map(r=>r[o.filter.k]))].map(v=>`<option>${v}</option>`)}</select>`:''}<button class="btn o r">Reset</button><button class="btn e">Ekspor CSV</button>${o.imp?'<button class="btn o i">Impor CSV</button><input type="file" accept=".csv" hidden>':''}</div><div class="tw"></div><div class="pg"></div>`;
+ const w=el.querySelector('.tw'),pg=el.querySelector('.pg');
+ const view=()=>{let v=rows.filter(r=>(!S.f||r[o.filter.k]==S.f)&&cols.some(c=>String(r[c.k]??'').toLowerCase().includes(S.q)));
+  if(S.k)v=[...v].sort((a,b)=>{const x=a[S.k],y=b[S.k];if(x==null)return 1;if(y==null)return -1;return(typeof x=='number'?x-y:String(x).localeCompare(String(y)))*S.d});return v};
+ const draw=()=>{const v=view(),pc=Math.max(1,Math.ceil(v.length/S.n));S.p=Math.min(S.p,pc-1);
+  const mx=o.hl?Math.max(...rows.map(r=>r[o.hl])):null;
+  w.innerHTML=rows.length?`<table><tr>${cols.map(c=>`<th data-k="${c.k}">${c.l}${S.k==c.k?(S.d>0?' ▲':' ▼'):''}</th>`).join('')}</tr>${v.slice(S.p*S.n,S.p*S.n+S.n).map(r=>`<tr class="${o.hl&&r[o.hl]===mx?'mx':''}">${cols.map(c=>`<td class="${typeof r[c.k]=='number'?'n':''}">${c.f?c.f(r[c.k]):fmt(r[c.k])}</td>`).join('')}</tr>`).join('')}</table>`:`<div class="note">${o.empty||'Belum ada data.'}</div>`;
+  pg.innerHTML=`<span>${v.length} baris</span><button class="btn o" ${S.p?'':'disabled'}>‹</button><span>${S.p+1}/${pc}</span><button class="btn o" ${S.p<pc-1?'':'disabled'}>›</button>`;
+  const b=pg.querySelectorAll('button');b[0].onclick=()=>{S.p--;draw()};b[1].onclick=()=>{S.p++;draw()};
+  w.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;S.d=S.k==k?-S.d:-1;S.k=k;draw()})};
+ el.querySelector('.s').oninput=e=>{S.q=e.target.value.toLowerCase();S.p=0;draw()};
+ const f=el.querySelector('.f');if(f)f.onchange=e=>{S.f=e.target.value;S.p=0;draw()};
+ el.querySelector('.r').onclick=()=>{S.q='';S.f='';S.k=o.sort||null;S.p=0;el.querySelector('.s').value='';if(f)f.value='';draw()};
+ el.querySelector('.e').onclick=()=>{const q=s=>`"${String(s??'').replace(/"/g,'""')}"`;const t=[cols.map(c=>q(c.l)).join(',')].concat(view().map(r=>cols.map(c=>q(r[c.k])).join(','))).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download=id+'.csv';a.click()};
+ if(o.imp){const fi=el.querySelector('input[type=file]');el.querySelector('.i').onclick=()=>fi.click();
+  fi.onchange=e=>{const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{const t=csvParse(rd.result.replace(/^\ufeff/,''));const h=t[0].map(x=>x.trim());
+   rows.length=0;t.slice(1).forEach(r=>{const ob={};cols.forEach(c=>{let i=h.indexOf(c.k);let x=i<0?null:r[i];if(x!=null&&x!==''&&!isNaN(x)&&!c.str)x=Number(x);ob[c.k]=x===''?null:x});rows.push(ob)});S.p=0;draw()};rd.readAsText(fl)}}
+ draw()}
+// ---------- grafik ----------
+const bar=(id,labels,datasets,o={})=>new Chart($(id),{type:'bar',data:{labels,datasets},options:Object.assign({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:datasets.length>1||o.leg}}},o.opt||{})});
+const hiCol=(a,c=LB)=>{const m=Math.max(...a);return a.map(v=>v===m?HI:c)};
+const INIT=[
+()=>{bar('o1',PKG.map(p=>p[0]),[{label:'Pesanan',data:PKG.map(p=>p[1]),backgroundColor:hiCol(PKG.map(p=>p[1]),BLUE)}]);
+ new Chart($('o2'),{type:'doughnut',data:{labels:PKG.map(p=>p[0]),datasets:[{data:PKG.map(p=>p[2]),backgroundColor:[NAVY,SKY,'#ffc000',HI]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{tooltip:{callbacks:{label:c=>`${c.label}: Rp${c.raw.toLocaleString('id-ID')} miliar`}}}}})},
+()=>{new Chart($('c1'),{type:'pie',data:{labels:Q1.map(r=>r[0]),datasets:[{data:Q1.map(r=>r[1]),backgroundColor:['#b7c9fb','#ffc000','#0ec0e0','#1f2a5c','#3a4f9e','#b6c4e4','#5aa4e0','#4a6fdc','#8fb0f0']}]},options:{responsive:true,maintainAspectRatio:false,plugins:{tooltip:{callbacks:{label:c=>`${c.label}: ${c.raw}%`}}}}});
+ Table('t1',[{k:'klien',l:'Klien'},{k:'id_konten',l:'ID Konten'},{k:'judul',l:'Judul'},{k:'versi_brief',l:'Versi'},{k:'isi_brief',l:'Isi Brief'},{k:'tautan_referensi',l:'Tautan Referensi'},{k:'waktu_perubahan',l:'Waktu',str:1},{k:'diubah_oleh',l:'Diubah oleh'}],[],{imp:1,empty:'Data rinci Query 1 (6.416 baris) tidak ada di PPT. Impor CSV hasil Query 1 (kolom: klien, id_konten, judul, versi_brief, isi_brief, tautan_referensi, waktu_perubahan, diubah_oleh).'});
+ const d=Q2;bar('c2',d.map(r=>r.klien),[{label:'Selesai terlambat',data:d.map(r=>r.terlambat),backgroundColor:LB},{label:'Belum selesai, lewat deadline',data:d.map(r=>r.belum),backgroundColor:NAVY}],{opt:{indexAxis:'y'}});
+ Table('t2',[{k:'klien',l:'Klien'},{k:'terlambat',l:'Selesai terlambat'},{k:'belum',l:'Belum selesai'},{k:'total',l:'Total'}],Q2,{hl:'total',sort:'total'})},
+()=>{bar('c3',Q3.map(r=>r.nama),[{label:'Jumlah pekerjaan',data:Q3.map(r=>r.jumlah),backgroundColor:hiCol(Q3.map(r=>r.jumlah))}],{opt:{indexAxis:'y'}});
+ Table('t3',[{k:'nama',l:'Anggota'},{k:'jenis',l:'Jenis'},{k:'spes',l:'Spesialisasi'},{k:'jumlah',l:'Jumlah pekerjaan'},{k:'pj',l:'Sebagai PJ'},{k:'persen',l:'% dari kelompok'}],Q3,{filter:{k:'jenis',l:'jenis'},hl:'jumlah',imp:1,sort:'jumlah'});
+ $('k4a').textContent=fmt(Q4.reduce((a,r)=>a+r.est,0))+' jam';$('k4b').textContent=fmt(Q4.reduce((a,r)=>a+r.real,0))+' jam';
+ bar('c4',Q4.map(r=>r.nama),[{label:'Estimasi',data:Q4.map(r=>r.est),backgroundColor:LB},{label:'Realisasi',data:Q4.map(r=>r.real),backgroundColor:BLUE}],{opt:{scales:{x:{ticks:{maxRotation:60}}}}});
+ Table('t4',[{k:'nama',l:'Anggota'},{k:'est',l:'Estimasi (jam)'},{k:'real',l:'Realisasi (jam)'},{k:'selisih',l:'Selisih (jam)'},{k:'persen',l:'Selisih (%)'}],Q4,{hl:'persen',sort:'persen'});
+ document.querySelector('#p2 .band:last-of-type').insertAdjacentHTML('afterend','<div class="note">Estimasi dan realisasi diambil dari lampiran PPT dan dicocokkan berdasarkan urutan selisih persen (hanya 10 anggota teratas).</div>')},
+()=>{const l=['0','1','2','3'];bar('c5a',l,[{label:'Konten',data:[4593,2667,1127,592],backgroundColor:['#06122b','#009688','#ffc000','#c0500f']}]);
+ bar('c5b',l,[{label:'Rp juta',data:[null,.46,2.11,4.04],backgroundColor:HI}]);
+ bar('c6a',PKG.map(p=>p[0]),[{label:'Pesanan',data:PKG.map(p=>p[1]),backgroundColor:BLUE}]);
+ bar('c6b',PKG.map(p=>p[0]),[{label:'Rp miliar',data:PKG.map(p=>p[2]),backgroundColor:hiCol(PKG.map(p=>p[2]))}]);
+ Table('t6',[{k:'paket',l:'Paket'},{k:'pesanan',l:'Pesanan'},{k:'pend',l:'Pendapatan (Rp miliar)'},{k:'rata',l:'Rata-rata/pesanan (Rp juta)'}],PKG.map(p=>({paket:p[0],pesanan:p[1],pend:p[2],rata:Math.round(p[2]*1e3/p[1]*10)/10})),{filter:{k:'paket',l:'paket'},hl:'pend',n:4})},
+()=>{bar('c7',Q7.map(r=>r.klien),[{label:'Outstanding (Rp)',data:Q7.map(r=>r.outstanding),backgroundColor:hiCol(Q7.map(r=>r.outstanding),BLUE)}],{opt:{indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'Rp'+c.raw.toLocaleString('id-ID')}}}}});
+ Table('t7',[{k:'klien',l:'Klien'},{k:'outstanding',l:'Outstanding (Rp)'}],Q7,{hl:'outstanding',sort:'outstanding',imp:1});
+ bar('c8',['Desainer Grafis','Scriptwriter','Video Editor','Videografer'],[{label:'Freelancer',data:[null,80.9,null,552.3],backgroundColor:BLUE},{label:'Internal',data:[null,110.1,null,null],backgroundColor:'#9068c0'}]);
+ Table('t8',[{k:'kel',l:'Kelompok'},{k:'biaya',l:'Biaya (Rp juta)'}],[{kel:'Videografer freelancer (terbesar)',biaya:552.3},{kel:'Scriptwriter internal',biaya:110.1},{kel:'Scriptwriter freelancer (terkecil)',biaya:80.9}],{hl:'biaya',n:5})},
+()=>{Table('t9',[{k:'q',l:'Query'},{k:'tanpa',l:'Tanpa index (ms)'},{k:'btree',l:'B-tree (ms)'},{k:'multi',l:'Multikolom (ms)'},{k:'cepat',l:'Tercepat'}],IDX,{n:8,sort:'q'});
+ bar('c9',IDX.map(r=>r.q),[{label:'Tanpa index',data:IDX.map(r=>r.tanpa),backgroundColor:LB},{label:'B-tree',data:IDX.map(r=>r.btree),backgroundColor:SKY},{label:'Multikolom',data:IDX.map(r=>r.multi),backgroundColor:NAVY}],{opt:{scales:{y:{type:'logarithmic',title:{display:true,text:'ms (skala log)'}}}}})}
+];
+show(0);
+</script></body></html>
